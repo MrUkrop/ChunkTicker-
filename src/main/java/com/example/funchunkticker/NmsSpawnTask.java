@@ -13,9 +13,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Принудительно спавнит мобов из спавнеров в чанках прогрузчика,
- * если рядом нет игрока.
- * Работает только пока сервер тикает (нужен хотя бы 1 игрок онлайн,
+ * Принудительно спавнит мобов из спавнеров в чанках прогрузчика.
+ * Работает, пока сервер тикает (нужен хотя бы 1 игрок онлайн,
  * либо pause-when-empty-seconds=-1 в server.properties).
  */
 public class NmsSpawnTask extends BukkitRunnable {
@@ -75,8 +74,6 @@ public class NmsSpawnTask extends BukkitRunnable {
                     EntityType mobType = spawner.getSpawnedType();
                     if (mobType == null) continue;
 
-                    if (hasPlayerNearby(block.getLocation(), 16)) continue;
-
                     for (int i = 0; i < attempts; i++) {
                         Location spawnLoc = findFreeSpot(block.getLocation(), radius);
                         if (spawnLoc == null) continue;
@@ -89,12 +86,6 @@ public class NmsSpawnTask extends BukkitRunnable {
                 }
             }
         }
-    }
-
-    private boolean hasPlayerNearby(Location loc, int range) {
-        return !loc.getWorld().getPlayers().stream()
-                .filter(p -> p.getLocation().distanceSquared(loc) <= range * range)
-                .toList().isEmpty();
     }
 
     private Location findFreeSpot(Location center, int radius) {
