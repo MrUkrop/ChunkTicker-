@@ -1,0 +1,5 @@
+name: FunChunkTicker
+version: 1.0.0
+main: com.example.funchunkticker.FunChunkTickerPlugin
+api-version: '1.21'
+author: You
